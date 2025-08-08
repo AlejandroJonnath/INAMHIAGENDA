@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Bienes INAMHI</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="container">
+    <img src="src/imagen1.png" alt="Logo INAMHI" style="max-width:120px; margin-bottom:16px;" />
+    <h1 style="font-size:1.2em; margin-bottom:8px;">REPÚBLICA DEL ECUADOR</h1>
+    <h2 style="font-size:1em; margin-bottom:8px;">INSTITUTO NACIONAL DE METEOROLOGIA E HIDROLOGIA - INAMHI TELEFÓNICA POR CUSTODIO</h2>
+    <h3 style="font-size:1em; margin-bottom:24px;">AGENDA TELEFÓNICA CICLO 2025</h3>
+
+    <div style="display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap;">
+      <input type="text" id="telefonoInput" placeholder="Buscar por nombre, puesto, unidad o teléfono" style="flex:2 1 220px;" />
+      <select id="unidadSelect" style="flex:1 1 180px;">
+        <option value="">Unidad Perteneciente</option>
+      </select>
+      <button onclick="buscarContacto()" style="flex:0 0 auto;">Buscar</button>
+    </div>
+
+    <div id="resultado" class="card oculto">
+      <h2 id="nombreCompleto"></h2>
+      <p><strong>Puesto:</strong> <span id="puesto"></span></p>
+      <p><strong>Unidad:</strong> <span id="unidad"></span></p>
+      <p><strong>Dirección:</strong> <span id="direccion"></span></p>
+      <p><strong>Ciudad:</strong> <span id="ciudad"></span></p>
+      <p><strong>Teléfono:</strong> <span id="telefono"></span></p>
+      <p><strong>Extensión:</strong> <span id="extension"></span></p>
+      <p><strong>Correo:</strong> <span id="correo"></span></p>
+    </div>
+
+    <div id="mensajeError" class="error oculto">Contacto no encontrado</div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
