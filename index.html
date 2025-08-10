@@ -1,26 +1,50 @@
+<!-- 
+===============================================
+    Archivo HTML principal de la Agenda Telefónica
+    Proyecto: Agenda de Contactos INAMHI
+    Realizado por Alejandro Bedoya
+===============================================
+-->
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Título que aparece en la pestaña del navegador -->
   <title>Registro de Bienes INAMHI</title>
+
+  <!-- Enlace al archivo CSS principal con los estilos -->
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
+  <!-- Contenedor principal que centra y organiza el contenido -->
   <div class="container">
-    <img src="src/imagen1.png" alt="Logo INAMHI" style="max-width:120px; margin-bottom:16px;" />
+
+    <!-- Logo institucional -->
+    <img src="src/logo.png" alt="Logo INAMHI" style="max-width:120px; margin-bottom:16px;" />
+
+    <!-- Títulos informativos -->
     <h1 style="font-size:1.2em; margin-bottom:8px;">REPÚBLICA DEL ECUADOR</h1>
-    <h2 style="font-size:1em; margin-bottom:8px;">INSTITUTO NACIONAL DE METEOROLOGIA E HIDROLOGIA - INAMHI TELEFÓNICA POR CUSTODIO</h2>
+    <h2 style="font-size:1em; margin-bottom:8px;">INSTITUTO NACIONAL DE METEOROLOGIA E HIDROLOGIA - AGENDA DE CONTACTOS INAMHI</h2>
     <h3 style="font-size:1em; margin-bottom:24px;">AGENDA TELEFÓNICA CICLO 2025</h3>
 
+    <!-- Barra de búsqueda y filtros -->
     <div style="display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap;">
+      <!-- Campo para ingresar texto de búsqueda -->
       <input type="text" id="telefonoInput" placeholder="Buscar por nombre, puesto, unidad o teléfono" style="flex:2 1 220px;" />
+
+      <!-- Lista desplegable de unidades -->
       <select id="unidadSelect" style="flex:1 1 180px;">
         <option value="">Unidad Perteneciente</option>
       </select>
+
+      <!-- Botón para ejecutar la búsqueda -->
       <button onclick="buscarContacto()" style="flex:0 0 auto;">Buscar</button>
     </div>
 
+    <!-- Contenedor donde se muestran los resultados de la búsqueda -->
     <div id="resultado" class="card oculto">
       <h2 id="nombreCompleto"></h2>
       <p><strong>Puesto:</strong> <span id="puesto"></span></p>
@@ -32,9 +56,18 @@
       <p><strong>Correo:</strong> <span id="correo"></span></p>
     </div>
 
+    <!-- Mensaje de error cuando no hay resultados -->
     <div id="mensajeError" class="error oculto">Contacto no encontrado</div>
   </div>
 
+  <!-- Enlace al script principal en JavaScript -->
   <script src="js/main.js"></script>
 </body>
 </html>
+
+<!-- 
+===============================================
+    Fin del archivo HTML
+    Realizado por Alejandro Bedoya
+===============================================
+-->

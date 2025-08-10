@@ -1,138 +1,232 @@
+/* =====================================================
+   Realizado por: Alejandro Bedoya
+   -----------------------------------------------------
+   Descripción:
+   - Tema claro / medio con tonos grises pensado para reducir
+     el brillo y la fatiga visual manteniendo buena legibilidad.
+   - Comentarios explicativos incluidos por sección y propiedad.
+   - Ajusta valores de padding, colores o sombras según necesidad.
+   -----------------------------------------------------
+   NOTA: Mantengo los valores originales que pediste; los
+   comentarios explican su propósito y te sugieren cambios.
+   ===================================================== */
+
+/* ===============================
+   Estilos generales - contenedor base del documento
+   - Define tipografía, fondo global y layout centrado.
+   - Usamos un degradado sutil para no dejar el fondo totalmente plano.
+   - La tipografía 'Inter' es moderna y legible; hay fallbacks.
+================================ */
 body {
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: #fff;
-  color: #222;
+  /* Tipografía principal y fallbacks seguros */
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+
+  /* Fondo con degradado muy sutil entre dos grises claros */
+  background: linear-gradient(135deg, #e3e3e3, #d6d6d6);
+
+  /* Color base del texto (gris muy oscuro para buena legibilidad) */
+  color: #222222;
+
   margin: 0;
+
+  /* Asegura que la página cubra toda la altura visible */
   min-height: 100vh;
+
+  /* Centrado vertical y horizontal del contenedor principal */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Espaciado interior para que no toque los bordes de pantalla */
+  padding: 20px;
 }
 
+/* ===============================
+   Contenedor principal
+   - Área blanca clara que contiene el UI; tiene bordes suaves y sombra.
+   - max-width para mantener línea de lectura cómoda en pantallas grandes.
+================================ */
 .container {
-  width: 100%;
-  max-width: 700px;
-  margin: 0 auto;
-  background: #fff;
-  padding: 40px 32px 32px 32px;
-  border-radius: 16px;
-  box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  width: 100%;                 /* ocupa el ancho disponible hasta max-width */
+  max-width: 720px;            /* ancho máximo recomendado para legibilidad */
+
+  /* Color de fondo del panel; blanco sucio que contrasta con el fondo */
+  background: #f2f2f2;
+
+  /* Espacio interior para separar contenido de los bordes */
+  padding: 40px 36px;
+
+  /* Bordes redondeados para un aspecto moderno y amable */
+  border-radius: 20px;
+
+  /* Sombra suave para dar profundidad sin sobrecargar la vista */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+
+  /* Texto centrado por defecto dentro del contenedor (secciones internas pueden sobrescribirlo) */
   text-align: center;
-  border: 1px solid #f0f0f0;
+
+  /* Borde tenue para delimitar el panel sobre el fondo */
+  border: 1px solid #cccccc;
+
+  /* Animación de entrada sutil */
+  animation: fadeIn 0.5s ease-in-out;
 }
 
+/* ===============================
+   Imagen / logo
+   - Pequeña interacción visual (scale on hover) para hacerlo más vivo.
+================================ */
 img {
-  display: block;
-  margin: 0 auto 24px auto;
-  max-width: 120px;
+  display: block;                  /* evita comportamiento inline inesperado */
+  margin: 0 auto 24px auto;        /* centrado y separación inferior */
+  max-width: 100px;                /* tamaño máximo seguro */
+  transition: transform 0.3s ease; /* transición suave al hacer hover */
+}
+img:hover {
+  transform: scale(1.05);          /* ligero aumento al pasar el cursor */
 }
 
+/* ===============================
+   Títulos (h1, h2, h3)
+   - Jerarquía tipográfica clara con pesos y colores distintos.
+   - Se usa margen inferior uniforme para espaciar bloques.
+================================ */
 h1, h2, h3 {
-  margin: 0 0 12px 0;
-  font-weight: 600;
-  letter-spacing: 1px;
+  margin: 0 0 12px 0;  /* margen superior 0 y 12px abajo */
+  font-weight: 600;    /* peso semibold para buena presencia sin exagerar */
 }
 
 h1 {
-  font-size: 1.5em;
-  color: #222;
+  font-size: 1.8em;    /* tamaño principal */
+  color: #1a1a1a;      /* casi negro para máxima legibilidad en el título */
 }
 
 h2 {
-  font-size: 1.1em;
-  color: #444;
+  font-size: 1.3em;    /* subtítulo */
+  color: #333333;      /* gris oscuro */
 }
 
 h3 {
-  font-size: 1em;
-  color: #666;
-  margin-bottom: 28px;
+  font-size: 1.1em;    /* nivel menor de título */
+  color: #555555;      /* gris medio para separar tono visualmente */
+  margin-bottom: 28px; /* espacio extra antes del contenido siguiente */
 }
 
-input[type="text"] {
-  width: 100%;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid #d0d0d0;
-  margin: 16px 0;
-  font-size: 17px;
-  background: #f8f8f8;
-  color: #222;
-  transition: border 0.2s;
+/* ===============================
+   Campos de texto y selects
+   - Diseño consistente: padding generoso, bordes redondeados.
+   - Estados :focus visibles para accesibilidad (contraste y sombra).
+================================ */
+input[type="text"],
+select {
+  width: 100%;                   /* ocupan todo el ancho del contenedor padre */
+  padding: 14px 16px;            /* espacio interior cómodo para escribir */
+  border-radius: 10px;           /* bordes suaves para coherencia visual */
+  border: 1px solid #bfbfbf;     /* borde gris medio que no distrae */
+  margin: 16px 0;                /* separación vertical entre campos */
+  font-size: 16px;               /* tamaño de fuente cómodo para lectura */
+  background: #eaeaea;           /* fondo ligeramente gris para distinguir del panel */
+  color: #222222;                /* texto oscuro para legibilidad */
+  transition: all 0.2s ease;     /* transiciones suaves en hover/focus */
 }
 
-input[type="text"]:focus {
-  border: 1.5px solid #222;
-  outline: none;
-  background: #fff;
+input[type="text"]:focus,
+select:focus {
+  border-color: #999999;         /* borde más marcado al enfocar */
+  outline: none;                 /* quitar outline por defecto del navegador */
+  background: #ffffff;           /* fondo blanco en focus para más contraste */
+  /* sombra externa suave para guiar la atención sin ser brillante */
+  box-shadow: 0 0 0 3px rgba(150, 150, 150, 0.25);
 }
 
+/* ===============================
+   Botones
+   - Botón con degradado sutil para que tenga relieve sin saturación.
+   - Color de texto oscuro para contraste y accesibilidad.
+================================ */
 button {
-  padding: 12px 32px;
-  border: none;
-  background-color: #222;
-  color: #fff;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 17px;
-  font-weight: 500;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  transition: background 0.2s, box-shadow 0.2s;
+  padding: 12px 36px;                     /* espacio interno cómodo */
+  border: none;                           /* estilo plano */
+  background: linear-gradient(135deg, #f8f8f8, #dcdcdc); /* degradado sutil */
+  color: #222222;                         /* texto oscuro para legibilidad */
+  border-radius: 10px;                    /* coherencia con otros elementos redondeados */
+  cursor: pointer;                        /* indica interactividad */
+  font-size: 16px;
+  font-weight: 600;                       /* texto del botón con presencia */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);/* sombra ligera para relieve */
+  transition: all 0.2s ease;              /* transiciones en hover/focus */
 }
 
 button:hover {
-  background-color: #444;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  /* Cambio leve en el degradado y elevación al pasar el cursor */
+  background: linear-gradient(135deg, #eeeeee, #cfcfcf);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
 }
 
+/* ===============================
+   Tarjetas (componentes de contenido)
+   - Fondo ligeramente distinto al contenedor para separar bloques.
+   - Borde y sombra suaves para darle estructura.
+================================ */
 .card {
-  text-align: left;
-  margin-top: 28px;
-  background-color: #f7f7f7;
-  padding: 22px;
-  border-radius: 12px;
-  border: 1px solid #eee;
-  color: #222;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  text-align: left;                      /* texto alineado a la izquierda para lectura */
+  margin-top: 28px;                      /* separación respecto a otros elementos */
+  background: #ededed;                   /* gris claro para distinguir del panel */
+  padding: 22px;                         /* padding generoso para comodidad visual */
+  border-radius: 14px;                   /* esquinas redondeadas */
+  border: 1px solid #cfcfcf;             /* borde suave y coherente con la paleta */
+  color: #222222;                        /* texto oscuro para legibilidad */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);/* sombra muy sutil */
 }
 
 .card h2 {
-  margin-top: 0;
-  color: #222;
-  font-size: 1.2em;
+  margin-top: 0;          /* evita doble espacio arriba del título */
+  font-size: 1.25em;      /* tamaño adecuado para subtítulos en tarjetas */
+  color: #1a1a1a;         /* color ligeramente más intenso para el heading */
 }
 
 .card p {
-  margin: 8px 0;
-  font-size: 1em;
+  margin: 8px 0;          /* separación vertical entre párrafos */
+  font-size: 0.95em;      /* tamaño de texto secundario legible */
+  color: #444444;         /* gris medio para texto de cuerpo */
 }
 
+/* ===============================
+   Mensajes de error / alerta
+   - Color rojo suave en fondo claro para llamar la atención sin deslumbrar.
+   - Usa contraste suficiente para ser legible.
+================================ */
+.error {
+  margin-top: 24px;
+  color: #a94442;                         /* texto en rojo oscuro */
+  background: #f2dede;                    /* fondo rosa muy suave */
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ebccd1;              /* borde que define el área de la alerta */
+  font-size: 0.95em;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);  /* sombra leve para elevar visualmente */
+}
+
+/* ===============================
+   Animaciones
+   - Keyframe simple para la aparición suave del contenedor.
+   - No es intrusiva y mejora la sensación de modernidad.
+================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   Utilidades
+   - .oculto: clase para esconder elementos (display none).
+================================ */
 .oculto {
   display: none;
 }
 
-.error {
-  margin-top: 24px;
-  color: #d32f2f;
-  background: #fff0f0;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #ffdada;
-  font-size: 1em;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-select {
-  width: 100%;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid #d0d0d0;
-  background: #f8f8f8;
-  color: #222;
-  font-size: 17px;
-  margin: 16px 0;
-  transition: border 0.2s;
-}
-
-select:focus {
-  border: 1.5px solid #222;
-  outline: none;
-  background: #fff;
-}
+/* =====================================================
+   Fin del archivo CSS comentado
+   Realizado por: Alejandro Bedoya
+   ===================================================== */
